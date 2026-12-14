@@ -11,7 +11,7 @@
             </api_settings>
             <review_invitations>
                 <enabled>0</enabled>
-                <invitation_type>shop_and_product</invitation_type>
+                <invitation_type>shop_only</invitation_type>
                 <order_status_trigger>complete</order_status_trigger>
                 <delay_days>7</delay_days>
                 <max_products_per_invite>5</max_products_per_invite>

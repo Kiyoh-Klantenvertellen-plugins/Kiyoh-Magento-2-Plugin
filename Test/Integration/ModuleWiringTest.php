@@ -16,6 +16,26 @@ class ModuleWiringTest extends TestCase
         $this->assertSame('1.5.3', ModuleMeta::VERSION);
     }
 
+    public function testDefaultInvitationTypeIsShopOnly(): void
+    {
+        $config = file_get_contents(KIYOH_MODULE_ROOT . '/etc/config.xml');
+        $source = file_get_contents(KIYOH_MODULE_ROOT . '/Model/Config/Source/InvitationType.php');
+        $processor = file_get_contents(KIYOH_MODULE_ROOT . '/Model/Invitation/OrderInvitationProcessor.php');
+
+        $this->assertIsString($config);
+        $this->assertStringContainsString('<invitation_type>shop_only</invitation_type>', $config);
+
+        $this->assertIsString($source);
+        $this->assertMatchesRegularExpression(
+            "/\['value' => 'shop_only'.*\['value' => 'shop_and_product'/s",
+            $source
+        );
+
+        $this->assertIsString($processor);
+        $this->assertStringContainsString("'shop_and_product'", $processor);
+        $this->assertStringContainsString('// Default to shop_only', $processor);
+    }
+
     public function testMobileUrlConfigDefaultsToProductionAndStaging(): void
     {
         $config = file_get_contents(KIYOH_MODULE_ROOT . '/etc/config.xml');

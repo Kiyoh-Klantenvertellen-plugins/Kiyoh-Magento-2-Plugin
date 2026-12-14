@@ -93,12 +93,13 @@ class OrderInvitationProcessor
                         'order_id' => $orderId,
                     ]);
                 }
-            } elseif ($invitationType === 'shop_only') {
-                $attempted = true;
-                $success = $this->sendShopInvitation($order);
-            } else {
+            } elseif ($invitationType === 'shop_and_product') {
                 $attempted = true;
                 $success = $this->sendCombinedInvitationWithRetry($order, $productCodes, $storeId);
+            } else {
+                // Default to shop_only (unset config or shop_only)
+                $attempted = true;
+                $success = $this->sendShopInvitation($order);
             }
         } catch (\Exception $e) {
             $this->lastFailureMessage = $e->getMessage();

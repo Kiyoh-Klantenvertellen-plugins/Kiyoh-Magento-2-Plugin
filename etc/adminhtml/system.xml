@@ -64,7 +64,7 @@
                 <field id="invitation_type" translate="label" type="select" sortOrder="15" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Invitation Type</label>
                     <source_model>Kiyoh\Reviews\Model\Config\Source\InvitationType</source_model>
-                    <comment>Choose invitation type: Shop + Product (both reviews), Product Only (product reviews only), or Shop Only (shop reviews only)</comment>
+                    <comment>Default is shop reviews only. Shop + Product and Product Only require the product reviews package in your Kiyoh account.</comment>
                     <depends>
                         <field id="enabled">1</field>
                     </depends>
