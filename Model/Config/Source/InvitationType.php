@@ -14,9 +14,9 @@ class InvitationType implements ArrayInterface
     public function toOptionArray()
     {
         return [
+            ['value' => 'shop_only', 'label' => __('Shop Reviews Only')],
             ['value' => 'shop_and_product', 'label' => __('Shop + Product Reviews')],
             ['value' => 'product_only', 'label' => __('Product Reviews Only')],
-            ['value' => 'shop_only', 'label' => __('Shop Reviews Only')]
         ];
     }
 }
